@@ -6,7 +6,7 @@ on the classic `insurance.csv` dataset.
 
 ## Live demo
 
-Deployed on **Streamlit Community Cloud**: _add your app URL here after deploying_
+Deployed on **Streamlit Community Cloud**: **[medical-insurance-cost-prediction](https://medical-insurance-cost-predictiongit-elkavfb6dkkffjgojjyaor.streamlit.app/)**
 
 ## Features
 
