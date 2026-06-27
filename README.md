@@ -1,169 +1,69 @@
-# Medical Insurance Cost Prediction using Machine Learning
+# Medical Insurance Cost Prediction
 
-## Project Overview
+A [Streamlit](https://streamlit.io) web app that predicts a person's annual medical
+insurance charges from a few simple inputs, using a Linear Regression model trained
+on the classic `insurance.csv` dataset.
 
-This project predicts individual medical insurance charges using Machine Learning techniques. The objective is to estimate insurance costs based on personal and health-related attributes such as age, BMI, smoking status, gender, number of children, and residential region.
+## Live demo
 
-The project was developed using Python, Scikit-Learn, and Streamlit. A Linear Regression model was trained and optimized through data preprocessing, target transformation, and feature engineering.
+Deployed on **Streamlit Community Cloud**: _add your app URL here after deploying_
 
----
+## Features
 
-## Problem Statement
+The model (`model.pkl`) is a `scikit-learn` `LinearRegression` trained on 9 features:
 
-Medical insurance costs vary significantly across individuals due to several factors such as age, lifestyle, and health conditions. Predicting these costs can help insurance providers and individuals better understand the factors influencing medical expenses.
+| Feature | Description |
+| --- | --- |
+| `age` | Age of the person |
+| `bmi` | Body Mass Index |
+| `children` | Number of dependent children |
+| `sex_male` | 1 if male, else 0 |
+| `smoker_yes` | 1 if smoker, else 0 |
+| `region_northwest` / `region_southeast` / `region_southwest` | One-hot encoded region (northeast is the baseline) |
+| `bmi_smoker` | Interaction term: `bmi * smoker_yes` |
 
-The goal of this project is to build a regression model capable of predicting insurance charges with good accuracy.
+The target is the **log** of insurance charges, so predictions are exponentiated
+(`np.exp`) back to dollars in the app.
 
----
+## Run locally
 
-## Dataset
+```bash
+# 1. Create and activate a virtual environment (optional but recommended)
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
 
-Dataset: Medical Cost Personal Dataset
+# 2. Install dependencies
+pip install -r requirements.txt
 
-Features:
-
-* Age
-* Sex
-* BMI (Body Mass Index)
-* Number of Children
-* Smoking Status
-* Region
-
-Target Variable:
-
-* Charges (Medical Insurance Cost)
-
-Number of Records:
-
-* 1338
-
----
-
-## Exploratory Data Analysis (EDA)
-
-Several visualizations were performed to understand the data and identify important relationships.
-
-### Key Findings
-
-* Insurance charges are positively skewed.
-* Smoking status has the strongest impact on insurance charges.
-* Older individuals generally have higher insurance costs.
-* Higher BMI is associated with increased insurance charges.
-* Gender and region have relatively small influence on insurance charges.
-
----
-
-## Data Preprocessing
-
-The following preprocessing steps were applied:
-
-* Checked for missing values
-* Encoded categorical variables using One-Hot Encoding
-* Created training and testing datasets
-* Applied logarithmic transformation on the target variable
-* Created an interaction feature:
-
-```python
-bmi_smoker = bmi * smoker_yes
+# 3. Launch the app
+streamlit run app.py
 ```
 
-This feature helped capture the combined effect of BMI and smoking status.
+The app opens at http://localhost:8501.
 
----
+## Deploy to Streamlit Community Cloud
 
-## Model Building
+1. Push this repository to GitHub.
+2. Go to https://share.streamlit.io and sign in with GitHub.
+3. Click **Create app** → **Deploy a public app from GitHub**.
+4. Select this repository, branch, and `app.py` as the main file.
+5. Click **Deploy**. Streamlit installs `requirements.txt` and serves the app.
 
-Algorithm Used:
+## Project structure
 
-* Linear Regression
+```
+.
+├── app.py                              # Streamlit web app
+├── model.pkl                           # Trained LinearRegression model
+├── insurance.csv                       # Training dataset
+├── Medical_Insurance_Prediction.ipynb  # Model training / EDA notebook
+├── requirements.txt                    # Pinned dependencies
+└── .streamlit/config.toml              # Streamlit theme & server config
+```
 
-Train-Test Split:
+## Tech stack
 
-* 80% Training Data
-* 20% Testing Data
-
----
-
-## Model Performance
-
-### Initial Linear Regression Model
-
-* R² Score: 0.784
-
-### After Log Transformation
-
-* R² Score: 0.805
-
-### After Feature Engineering
-
-* R² Score: 0.817
-
-The final model explains approximately 81.7% of the variance in medical insurance charges.
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-Learn
-* Joblib
-* Streamlit
-
----
-
-## Streamlit Application
-
-A Streamlit web application was developed to allow users to enter their information and receive an estimated insurance cost prediction.
-
-Input Parameters:
-
-* Age
-* Gender
-* BMI
-* Number of Children
-* Smoking Status
-* Region
-
-Output:
-
-* Predicted Medical Insurance Cost
-
----
-
-## Project Structure
-
-Medical-Insurance-Cost-Prediction/
-
-├── insurance.csv
-
-├── Medical_Insurance_Prediction.ipynb
-
-├── app.py
-
-├── model.pkl
-
-├── requirements.txt
-
-├── README.md
-
----
-
-## Future Improvements
-
-* Implement Random Forest Regression
-* Compare multiple regression algorithms
-* Hyperparameter tuning
-* Deploy application online
-* Add prediction confidence intervals
-
----
-
-## Conclusion
-
-This project demonstrates the complete Machine Learning workflow, including data preprocessing, exploratory data analysis, feature engineering, model training, evaluation, and deployment using Streamlit.
-
-The final Linear Regression model achieved an R² score of 0.817 after applying logarithmic transformation and feature engineering, making it a reliable model for predicting medical insurance charges.
+Python · scikit-learn · pandas · NumPy · Streamlit
